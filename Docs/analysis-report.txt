@@ -1,0 +1,86 @@
+BAGIAN A
+
+1. ANALYSIS ERROR
+- Error 1: Nama variable tidak boleh diawali angka (int 2number = 10;) seharusnya "int number = 10';
+   - Error 2: Nama variable tidak boleh ada spasi (String first name = "Budi";) seharusnya "String firstName = "Budi";"
+   - Error 3: Kata kunci class tidak boleh dipakai sebagai nama variable (int class = 25;) seharusnya "int classNumber = 25;"
+
+Kode sebelum:
+public class syntaxchecker {
+    public static void main(String[] args) {
+        int 2number = 10;
+        String first name = "Budi";
+        int class = 25;
+        System.out.println("Hello World")
+        boolean is Active = true;
+        double nilai rata = 85.5;
+    }
+}
+
+Kode sesudah:
+package Task1;
+
+public class SyntaxChecker {
+    public static void main(String[] args) {
+        int number = 10;
+        String firstName = "haykel winner sinaga";
+        int classNumber = 19;
+        System.out.println("Hello World");
+        boolean isActive = true;
+        double nilaiRata = 85.5;
+
+        System.out.println("number :" + number);
+        System.out.println("firstname :" + firstName);
+        System.out.println("classNumber :" + classNumber);
+        System.out.println("active? :" + isActive);
+        System.out.println("rata :"+ nilaiRata);
+    }
+}
+
+2. NAMING CONVENTION
+nomorIndukMahasiswa, ipkSemesterLalu dan alamatRumah. ini mengikuti aturan camelCase karena kata berikutnya selalu diawali dengan huruf kapital
+
+3. CLASS NAMING
+Akan ada error karena java case-sensitive, yaitu jika nama file (SyntaxChecker) dan nama class (syntaxchecker) tidak sama persis, program tidak bisa di compile
+
+
+BAGIAN B
+
+1. PEMILIHAN TIPE DATA
+kalau variable double (7.0 / 2.0 = 3.5), sedangkan variable int (7 / 2 = 3). Jadi, hasil 3.5 dipotong jadi 3 kalau pakai int yang hanya menyimpan bilangan bulat.
+double cocok kalau kita butuh presisi (misalnya kalkulasi keuangan, sains), sedangkan int cocok kalau kita hanya peduli hasil bulat (misalnya jumlah orang, barang).
+
+2. DATA LOSS EXPERIMENT
+long -> int adalah yang paling signifikan (output - long: 2147483700 -> int: -2147483596). Dari angka positif miliaran jadi negatif miliaran. Itu jelas lebih parah dibanding hanya kehilangan desimal atau selisih beberapa digit.
+
+3. OVERFLOW ANALYSIS
+Hasil yang muncul: "error: incompatible types: possible lossy conversion from int to byte
+    byte testByte = 300;" yang artinya angka 300 tidak bisa disimpan dalam tipe byte tanpa kehilangan data (lossy conversion).
+
+4. PRACTICAL IMPACT
+Program TypeCastingExperiment adalah yang paling rawan kesalahan karena eksplorasi casting ke tipe data lebih kecil bisa menyebabkan:
+- Data hilang (misalnya desimal dibuang pada double → int).
+- Nilai berubah drastis (overflow long → int atau int → byte).
+- Kehilangan presisi (misalnya double → float).
+
+
+BAGIAN C
+
+1. SCANNER IMPLEMENTATION
+- Untuk input nama lengkap, NIM, dan jurusan digunakan method nextLine() karena tipe datanya berupa String yang dapat mengandung spasi sehingga harus membaca satu baris penuh.
+   - Untuk input umur, semester, dan tahun masuk digunakan method nextInt() karena nilainya berupa bilangan bulat.
+   - Untuk input IPK digunakan nextDouble() sebab IPK biasanya mengandung angka desimal sehingga membutuhkan presisi lebih tinggi.
+   - Untuk tinggi badan digunakan nextFloat() karena tinggi badan dapat berupa angka pecahan tetapi cukup disimpan dalam tipe float.
+   - Untuk status aktif digunakan nextBoolean() karena hanya membutuhkan nilai logika true atau false.
+
+Selain itu, terdapat pemanggilan nextLine() tambahan setelah penggunaan nextInt() atau nextDouble() yang berfungsi membersihkan karakter newline agar input String berikutnya tidak terbaca kosong.
+
+2. INPUT VALIDATION
+Kalau program GradeCalculator dijalankan lalu kita masukkan nilai di luar rentang 0–100, misalnya -10 atau 120, maka program tidak langsung menerima nilai tersebut.
+Hal ini karena input nilai lewat method inputNilai() sudah diberi validasi:
+if (nilai >= 0 && nilai <= 100) {
+    break;
+} else {
+    System.out.println("Nilai harus antara 0 - 100. Coba lagi.");
+}
+
